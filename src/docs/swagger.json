@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Pincode Lookup API",
+    "version": "1.0.0",
+    "description": "API to fetch Indian postal details by pincode"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/api/pincode/{code}": {
+      "get": {
+        "summary": "Get postal details by pincode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "682036"
+            },
+            "description": "The 6-digit Indian pincode"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of post offices for the pincode",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pincode": {
+                      "type": "string"
+                    },
+                    "postOffices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": { "type": "string" },
+                          "district": { "type": "string" },
+                          "state": { "type": "string" },
+                          "country": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid pincode or no data found"
+          },
+          "500": {
+            "description": "Failed to fetch pincode data"
+          }
+        }
+      }
+    }
+  }
+}
